@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAFÉ ROYALE | Desk Manager Control Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F4ECE1; color: #1F0F08; }
+        .font-anton { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+    <!-- Top Manager Bar -->
+    <header class="bg-[#1F0F08] text-[#F5E6D3] border-b-2 border-[#C59B27] py-4 px-6 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#C59B27] text-[#1F0F08] font-anton text-xl flex items-center justify-center">♛</div>
+                <div>
+                    <h1 class="font-anton text-2xl tracking-wider text-white">DESK MANAGER CONSOLE</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-[#E8C55B]">Authorized Staff Only • {{ user.username }}</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/barista/" target="_blank" class="bg-[#5C2E16] text-[#FEF08A] border border-[#C59B27] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full">
+                    📺 Public Display Screen
+                </a>
+                <a href="/admin/" class="bg-white text-[#1F0F08] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full">
+                    Admin Panel
+                </a>
+                <a href="/logout/" class="text-xs font-bold text-red-400 hover:underline px-2">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-8 space-y-10">
+
+        <!-- Live Stats Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border-l-4 border-amber-500 rounded-2xl p-5 shadow-xs">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#6E4732]">In Kitchen / Processing</span>
+                <p class="font-anton text-4xl text-amber-600 mt-1">{{ brewing_count }} Orders</p>
+            </div>
+            <div class="bg-white border-l-4 border-emerald-600 rounded-2xl p-5 shadow-xs">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#6E4732]">Complete (Ready for Pickup)</span>
+                <p class="font-anton text-4xl text-emerald-700 mt-1">{{ ready_count }} Orders</p>
+            </div>
+            <div class="bg-white border-l-4 border-[#5C2E16] rounded-2xl p-5 shadow-xs">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#6E4732]">Done (Served to Table)</span>
+                <p class="font-anton text-4xl text-[#5C2E16] mt-1">{{ completed_count }} Orders</p>
+            </div>
+        </div>
+
+        <!-- Table Availability Manager -->
+        <section class="bg-white border border-[#DEC6A4] rounded-3xl p-6 shadow-xs">
+            <h2 class="font-anton text-2xl uppercase text-[#1F0F08] mb-4">🪑 Live Lounge Table Control</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {% for table in tables %}
+                <div class="border {% if table.is_occupied %}border-red-300 bg-red-50/60{% else %}border-emerald-300 bg-emerald-50/60{% endif %} rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full {% if table.is_occupied %}bg-red-600 text-white{% else %}bg-emerald-600 text-white{% endif %}">
+                            {% if table.is_occupied %}Occupied{% else %}Available{% endif %}
+                        </span>
+                        <h3 class="font-anton text-lg text-[#1F0F08] mt-2">Table {{ table.table_number }}</h3>
+                        <p class="text-xs text-[#6E4732]">{{ table.seats }} Seats</p>
+                    </div>
+                    <form method="POST" class="mt-3">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="toggle_table">
+                        <input type="hidden" name="table_id" value="{{ table.id }}">
+                        <button type="submit" class="w-full bg-[#3D1E10] hover:bg-black text-[#FEF08A] text-[10px] font-bold uppercase tracking-wider py-2 rounded-xl cursor-pointer">
+                            {% if table.is_occupied %}Mark Free ✓{% else %}Mark Occupied{% endif %}
+                        </button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Order Status Control Queue -->
+        <section>
+            <h2 class="font-anton text-2xl uppercase text-[#1F0F08] mb-4">☕ Manage Customer Orders</h2>
+            <div class="space-y-4">
+                {% for order in orders %}
+                <div class="bg-white border border-[#DEC6A4] rounded-2xl p-5 shadow-xs flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="font-anton text-2xl text-[#1F0F08]">#{{ order.id }} • {{ order.customer_name|upper }}</span>
+                            <span class="bg-[#5C2E16] text-[#FEF08A] text-[10px] font-bold px-3 py-0.5 rounded-full">
+                                Table {{ order.table.table_number|default:"Lounge" }}
+                            </span>
+                            <span class="bg-[#EFE2D0] text-[#3D1E10] border border-[#C59B27] text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                                💳 {{ order.payment_method }}{% if order.transaction_id %} • TrxID: {{ order.transaction_id }}{% endif %}
+                            </span>
+                            <span class="text-[11px] text-[#8C5A3C]">{{ order.created_at|date:"h:i A, d M" }}</span>
+                        </div>
+                        <p class="text-xs text-[#8C4A22] font-semibold mt-1">
+                            {{ order.coffee_type }} • {{ order.milk_type }} Milk • {{ order.flavor }} • <span class="text-[#1F0F08]">{{ order.snacks }}</span>
+                        </p>
+                    </div>
+
+                    <!-- Manager Action Buttons: Processing / Complete / Done -->
+                    <form method="POST" class="flex flex-wrap items-center gap-2 self-end lg:self-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="update_status">
+                        <input type="hidden" name="order_id" value="{{ order.id }}">
+
+                        <button type="submit" name="status" value="Brewing"
+                            class="px-4 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border cursor-pointer transition
+                            {% if order.status == 'Brewing' %}bg-amber-500 text-white border-amber-600 shadow-sm{% else %}bg-white text-stone-600 border-stone-300 hover:bg-amber-50{% endif %}">
+                            Processing ☕
+                        </button>
+
+                        <button type="submit" name="status" value="Ready"
+                            class="px-4 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border cursor-pointer transition
+                            {% if order.status == 'Ready' %}bg-emerald-600 text-white border-emerald-700 shadow-sm{% else %}bg-white text-stone-600 border-stone-300 hover:bg-emerald-50{% endif %}">
+                            Complete ✨
+                        </button>
+
+                        <button type="submit" name="status" value="Completed"
+                            class="px-4 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-wider border cursor-pointer transition
+                            {% if order.status == 'Completed' %}bg-[#3D1E10] text-[#FEF08A] border-[#C59B27] shadow-sm{% else %}bg-white text-stone-600 border-stone-300 hover:bg-stone-100{% endif %}">
+                            Done ✓
+                        </button>
+                    </form>
+                </div>
+                {% empty %}
+                <p class="text-center text-xs text-[#6E4732] py-10">No orders yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

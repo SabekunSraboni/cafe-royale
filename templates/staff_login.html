@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAFÉ ROYALE | Desk Manager & Staff Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #1F0F08; color: #F5E6D3; }
+        .font-anton { font-family: 'Anton', sans-serif; letter-spacing: 0.04em; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-md w-full bg-[#2A150B] border-2 border-[#C59B27] rounded-3xl p-8 shadow-2xl">
+        <div class="text-center mb-6">
+            <div class="w-14 h-14 mx-auto rounded-full bg-[#C59B27] text-[#1F0F08] font-anton text-3xl flex items-center justify-center shadow-lg mb-3">
+                ♛
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#E8C55B]">Authorized Personnel Only</span>
+            <h1 class="font-anton text-3xl uppercase text-white mt-1">DESK MANAGER LOGIN</h1>
+            <p class="text-xs text-[#DEC6A4] mt-1">Sign in with your Staff / Admin credentials to manage orders & tables.</p>
+        </div>
+
+        {% if error %}
+        <div class="bg-red-950/90 border border-red-400 text-red-200 text-xs font-semibold px-4 py-3 rounded-xl mb-5 text-center">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#E8C55B] mb-1.5">Staff Username</label>
+                <input type="text" name="username" required placeholder="e.g. sraboni"
+                       class="w-full bg-[#1F0F08] border border-[#C59B27]/60 focus:border-[#E8C55B] focus:outline-none px-4 py-3 rounded-xl text-sm text-white">
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#E8C55B] mb-1.5">Staff Password</label>
+                <input type="password" name="password" required placeholder="••••••••"
+                       class="w-full bg-[#1F0F08] border border-[#C59B27]/60 focus:border-[#E8C55B] focus:outline-none px-4 py-3 rounded-xl text-sm text-white">
+            </div>
+
+            <button type="submit" class="w-full bg-[#C59B27] hover:bg-[#E8C55B] text-[#1F0F08] font-extrabold text-xs uppercase tracking-[0.2em] py-3.5 rounded-full transition shadow-lg cursor-pointer mt-2">
+                Access Desk Manager Console →
+            </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-[#C59B27]/30 flex justify-between items-center text-[11px] text-[#DEC6A4]">
+            <a href="/" class="hover:text-white">← Back to Café Home</a>
+            <a href="/auth/" class="text-[#E8C55B] hover:underline">Customer Login →</a>
+        </div>
+    </div>
+
+</body>
+</html>

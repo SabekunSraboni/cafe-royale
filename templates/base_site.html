@@ -1,0 +1,92 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | CAFÉ ROYALE Admin{% endblock %}
+
+{% block extrastyle %}
+<style>
+    :root {
+        --primary: #3D1E10;
+        --secondary: #231108;
+        --accent: #E8C55B;
+        --primary-fg: #FAF6F0;
+        --body-bg: #F8F2EA;
+        --darkened-bg: #EFE2D0;
+        --hairline-color: #DEC6A4;
+        --border-color: #D4B483;
+        --link-fg: #8C3B12;
+        --link-hover-color: #1F0F08;
+        --button-bg: #3D1E10;
+        --button-hover-bg: #1F0F08;
+        --default-button-bg: #A8551E;
+        --default-button-hover-bg: #3D1E10;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+    #header {
+        background: linear-gradient(90deg, #231108 0%, #3D1E10 100%) !important;
+        border-bottom: 2px solid #C59B27 !important;
+        padding: 14px 24px !important;
+    }
+
+    #branding h1, #branding h1 a:link, #branding h1 a:visited {
+        color: #E8C55B !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.05em !important;
+        font-size: 19px !important;
+    }
+
+    div.breadcrumbs {
+        background: #EFE2D0 !important;
+        color: #3D1E10 !important;
+        border-bottom: 1px solid #DEC6A4 !important;
+        font-weight: 600 !important;
+    }
+
+    .module h2, .module caption, .inline-group h2 {
+        background: #3D1E10 !important;
+        color: #E8C55B !important;
+        border-radius: 10px 10px 0 0 !important;
+        font-weight: 700 !important;
+        padding: 10px 14px !important;
+    }
+
+    .module {
+        border-radius: 12px !important;
+        border: 1px solid #DEC6A4 !important;
+        box-shadow: 0 10px 25px -12px rgba(35, 17, 8, 0.15) !important;
+        overflow: hidden;
+        background: #FFFFFF !important;
+    }
+
+    #content-related {
+        background: #FFFFFF !important;
+        border: 1px solid #DEC6A4 !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+    }
+
+    .royal-nav-pill {
+        background: #C59B27;
+        color: #1F0F08 !important;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 10px;
+    }
+    .royal-nav-pill:hover {
+        background: #E8C55B;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+    <h1 id="site-name"><a href="{% url 'admin:index' %}">♛ CAFÉ ROYALE — Admin Panel</a></h1>
+    <a href="/" target="_blank" class="royal-nav-pill">🌐 View Website</a>
+</div>
+{% endblock %}

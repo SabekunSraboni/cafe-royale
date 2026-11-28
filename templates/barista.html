@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="15">
+    <title>CAFÉ ROYALE | Live Order Status Board</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F2EA; color: #1F0F08; }
+        .font-anton { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+    <header class="bg-[#231108] text-[#F5E6D3] border-b-2 border-[#C59B27] py-4 px-6">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3">
+                <span class="text-[#E8C55B] text-2xl">♛</span>
+                <div>
+                    <h1 class="font-anton text-2xl tracking-wider text-white">CAFÉ ROYALE • LIVE ORDER BOARD</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-[#DEC6A4]">Auto-refreshes every 15 seconds</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-3">
+                {% if user.is_staff %}
+                <a href="/desk-manager/" class="bg-[#C59B27] text-[#1F0F08] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full">
+                    Open Manager Desk →
+                </a>
+                {% endif %}
+                <a href="/" class="border border-[#C59B27] text-[#E8C55B] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full">
+                    ← Back Home
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-10">
+        <!-- Live Counter Strip -->
+        <div class="grid grid-cols-3 gap-4 mb-8 text-center">
+            <div class="bg-white border border-[#DEC6A4] rounded-2xl p-4 shadow-xs">
+                <span class="font-anton text-3xl text-amber-600">{{ brewing_count }}</span>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-[#6E4732] mt-1">Processing ☕</p>
+            </div>
+            <div class="bg-white border border-[#DEC6A4] rounded-2xl p-4 shadow-xs">
+                <span class="font-anton text-3xl text-emerald-700">{{ ready_count }}</span>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-[#6E4732] mt-1">Complete (Ready) ✨</p>
+            </div>
+            <div class="bg-white border border-[#DEC6A4] rounded-2xl p-4 shadow-xs">
+                <span class="font-anton text-3xl text-[#5C2E16]">{{ completed_count }}</span>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-[#6E4732] mt-1">Done (Served) ✓</p>
+            </div>
+        </div>
+
+        <h2 class="font-anton text-3xl uppercase text-[#1F0F08] mb-5">LIVE CUSTOMER ORDER QUEUE</h2>
+
+        <div class="space-y-4">
+            {% for order in orders %}
+            <div class="bg-white border border-[#DEC6A4] rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="font-anton text-2xl text-[#1F0F08]">#{{ order.id }} • {{ order.customer_name|upper }}</span>
+                        <span class="bg-[#5C2E16] text-[#FEF08A] text-[10px] font-bold px-3 py-0.5 rounded-full">
+                            Table {{ order.table.table_number|default:"Lounge" }}
+                        </span>
+                        <span class="text-[11px] text-[#8C5A3C] font-medium">{{ order.created_at|date:"h:i A" }}</span>
+                    </div>
+                    <p class="text-xs text-[#8C4A22] font-semibold mt-1">
+                        {{ order.coffee_type }} • {{ order.milk_type }} Milk • {{ order.flavor }} • <span class="text-[#1F0F08]">{{ order.snacks }}</span>
+                    </p>
+                </div>
+
+                <!-- শুধুমাত্র স্ট্যাটাস ব্যাজ (কোনো বাটন নেই) -->
+                <div class="self-end sm:self-center">
+                    {% if order.status == 'Brewing' %}
+                        <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-400 text-xs font-extrabold uppercase tracking-wider px-5 py-2 rounded-full">
+                            ⏳ Processing ☕
+                        </span>
+                    {% elif order.status == 'Ready' %}
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 border border-emerald-400 text-xs font-extrabold uppercase tracking-wider px-5 py-2 rounded-full">
+                            ✨ Complete (Ready)
+                        </span>
+                    {% else %}
+                        <span class="inline-flex items-center gap-1.5 bg-[#5C2E16] text-[#FEF08A] border border-[#C59B27] text-xs font-extrabold uppercase tracking-wider px-5 py-2 rounded-full">
+                            ✓ Done (Served)
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-xs text-[#6E4732] py-10">No orders in the queue right now.</p>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

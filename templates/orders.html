@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAFÉ ROYALE | Live Order & Loyalty Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8F2EA;
+            color: #1F0F08;
+        }
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+        }
+        .royal-card {
+            background: #FFFFFF;
+            border: 1px solid #DEC6A4;
+            box-shadow: 0 18px 40px -15px rgba(58, 30, 16, 0.12), inset 0 0 0 4px #FAF6F0;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Royal Bar -->
+    <div class="bg-[#231108] text-[#F5E6D3] border-b border-[#C59B27]/50 py-2 px-6 text-[11px]">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <span class="tracking-[0.2em] uppercase text-[10px] font-semibold text-[#E8C55B]">♛ ROYAL LOYALTY & LIVE BREW TRACKER</span>
+            <span class="hidden sm:inline text-[#DEC6A4]">5 Royal Stars ★ = 1 Complimentary Signature Brew</span>
+        </div>
+    </div>
+
+    <!-- Clean Single-Line Navigation Header -->
+    <header class="sticky top-0 z-50 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#DEC6A4] py-3.5 px-6 shadow-2xs">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] flex items-center justify-center text-[#FEF08A] font-anton text-xl shadow-md">♛</div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-anton text-2xl tracking-wider text-[#1F0F08] whitespace-nowrap">CAFÉ ROYALE</span>
+                    <span class="text-[8px] tracking-[0.28em] uppercase text-[#9E7328] mt-0.5 font-bold whitespace-nowrap">LOYALTY & ORDER STATUS</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#3D1E10]">
+                <a href="/" class="hover:text-[#A8551E] transition whitespace-nowrap">Home</a>
+                <a href="/#why-us" class="hover:text-[#A8551E] transition whitespace-nowrap">Heritage</a>
+                <a href="/#craft-3d" class="hover:text-[#A8551E] transition whitespace-nowrap">3D Studio</a>
+                <a href="/#menu" class="hover:text-[#A8551E] transition whitespace-nowrap">Menu</a>
+                <a href="/barista/" class="hover:text-[#A8551E] transition whitespace-nowrap">Barista</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="/#craft-3d" class="bg-[#5C2E16] hover:bg-[#3E1D0C] text-[#FEF08A] border border-[#FDE68A] text-[10px] uppercase tracking-[0.15em] font-bold px-4 py-2 rounded-full transition shadow-sm whitespace-nowrap">
+                    + New 3D Order
+                </a>
+                <a href="/logout/" class="text-[10px] uppercase tracking-wider font-bold text-[#8C5A3C] hover:text-red-700 px-2 py-1.5 whitespace-nowrap">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 py-12 flex-grow w-full">
+
+        <!-- Notification Banner: Free Coffee Done & Star Reset to Normal -->
+        {% if claim_message %}
+        <div class="mb-8 p-5 rounded-2xl bg-[#3E1D0C] border-2 border-[#C59B27] text-[#FEF08A] shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] font-bold text-[#FDE68A] block">♛ Royal Reward Status Updated</span>
+                <p class="text-xs font-medium mt-1 leading-relaxed">{{ claim_message }}</p>
+            </div>
+            <span class="bg-[#FDE68A] text-[#3E1D0C] text-[10px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full shrink-0">
+                ✓ Reset to Normal (0/5 ★)
+            </span>
+        </div>
+        {% endif %}
+
+        <!-- 5-Star Milestone Reached Alert & Claim/Reset Action -->
+        {% if can_claim %}
+        <div class="mb-8 p-6 rounded-2xl bg-[#231108] border-2 border-[#C59B27] text-center shadow-xl">
+            <span class="text-xs uppercase tracking-[0.25em] font-bold text-[#E8C55B]">🎉 5/5 Royal Stars Reached!</span>
+            <h2 class="font-anton text-3xl md:text-4xl uppercase text-white mt-1">Your Complimentary Signature Coffee is Ready!</h2>
+            <p class="text-xs text-[#DEC6A4] mt-1.5 max-w-lg mx-auto">
+                Show this screen at the Barista Desk to receive your free brew. Once taken, click the button below to mark it as Done and reset your points to normal.
+            </p>
+            <form method="POST" class="mt-5 max-w-md mx-auto">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="claim_reward">
+                <button type="submit" class="w-full bg-[#8C4A22] hover:bg-[#5C2E16] text-[#FEF9C3] border-2 border-[#FDE68A] text-xs font-bold uppercase tracking-widest py-3.5 px-6 rounded-full shadow-lg transition cursor-pointer">
+                    ☕ Free Coffee Taken (Done & Reset Points)
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        <!-- Verified Member Loyalty Card -->
+        <div class="royal-card rounded-3xl p-6 md:p-8 mb-10 bg-gradient-to-r from-white to-[#FAF6F0]">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-5">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Verified Royal Member (@{{ user.username }})</span>
+                    <h1 class="font-anton text-4xl uppercase text-[#1F0F08] mt-0.5">{{ member_name }}</h1>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="bg-[#5C2E16] text-[#FEF08A] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full border border-[#FDE68A] whitespace-nowrap">
+                        Active Stars: {{ total_stars }} / 5 ★
+                    </span>
+                    {% if unlocked_free_coffees > 0 %}
+                    <span class="bg-[#8C4A22] text-[#FEF9C3] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full border border-[#FDE68A] whitespace-nowrap">
+                        🏆 Total Redeemed: {{ unlocked_free_coffees }} Free Coffee{{ unlocked_free_coffees|pluralize }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- 5-Star Visual Progress Bar -->
+            <div class="w-full bg-[#EFE2D0] h-3.5 rounded-full overflow-hidden border border-[#DEC6A4] mb-2">
+                <div class="bg-[#8C4A22] h-full transition-all duration-500" style="width: {{ progress_percent }}%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-semibold text-[#6E4732]">
+                <span>Current Reward Cycle: {{ current_cycle_stars }} / 5 Stars</span>
+                <span>5 Stars = 1 Complimentary Signature Brew</span>
+            </div>
+        </div>
+
+        <!-- Member's Own Live Order Feed -->
+        <div class="space-y-4">
+            <h3 class="font-anton text-2xl uppercase text-[#1F0F08] mb-3">
+                Your Live & Past Orders
+            </h3>
+
+            {% for order in orders %}
+            <div class="royal-card rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="font-anton text-lg uppercase text-[#1F0F08]">{{ order.coffee_type }}</span>
+                        <span class="text-[10px] font-bold bg-[#FAF6F0] text-[#8C5A3C] border border-[#DEC6A4] px-2.5 py-0.5 rounded-full">
+                            Table {{ order.table.table_number|default:"Lounge" }}
+                        </span>
+                        {% if order.is_redeemed %}
+                        <span class="text-[10px] font-bold bg-[#EFE2D0] text-[#5C2E16] border border-[#C59B27] px-2.5 py-0.5 rounded-full">
+                            ★ Star Redeemed (Done)
+                        </span>
+                        {% else %}
+                        <span class="text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full">
+                            ★ Active Star
+                        </span>
+                        {% endif %}
+                    </div>
+                    <p class="text-xs text-[#4A2E20] font-medium">
+                        {{ order.milk_type }} Milk • {{ order.flavor }} • <span class="italic">{{ order.snacks }}</span>
+                    </p>
+                    <p class="text-[10px] text-[#8C5A3C] mt-1">Ordered at {{ order.created_at|date:"h:i A, d M Y" }}</p>
+                </div>
+
+                <div class="flex items-center gap-3 self-end sm:self-center">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full whitespace-nowrap
+                        {% if order.status == 'Ready' %} bg-emerald-100 text-emerald-900 border border-emerald-400
+                        {% elif order.status == 'Completed' %} bg-stone-200 text-stone-700
+                        {% else %} bg-amber-100 text-amber-900 border border-amber-400 {% endif %}">
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+            </div>
+            {% empty %}
+            <div class="royal-card rounded-2xl p-10 text-center">
+                <p class="font-anton text-xl uppercase text-[#1F0F08] mb-1">No Orders Found Yet</p>
+                <p class="text-xs text-[#6E4732] mb-4">Place your first custom brew in the 3D Studio or Royal Cart to start earning loyalty stars.</p>
+                <a href="/#craft-3d" class="inline-block bg-[#5C2E16] text-[#FEF08A] text-[10px] uppercase tracking-widest font-bold px-6 py-2.5 rounded-full">
+                    Go to 3D Studio
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="bg-[#231108] text-[#B89F8D] py-6 text-center text-[11px] border-t border-[#C59B27]/50">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span>© 2026 Café Royale Dhaka • Royal Loyalty Club</span>
+            <div class="space-x-5">
+                <a href="/" class="text-[#E8C55B] hover:underline">Home</a>
+                <a href="/barista/" class="text-[#E8C55B] hover:underline">Barista Console</a>
+                <a href="/admin/" class="hover:text-white">Admin</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

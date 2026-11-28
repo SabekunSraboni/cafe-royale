@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Your Royal Table | CAFÉ ROYALE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F2EA; color: #1F0F08; }
+        .font-anton { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; }
+        .royal-card {
+            background: #FFFFFF;
+            border: 1px solid #DEC6A4;
+            box-shadow: 0 18px 40px -15px rgba(58, 30, 16, 0.12), inset 0 0 0 4px #FAF6F0;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-[#FAF6F0] border-b border-[#DEC6A4] py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#3D1E10] border-2 border-[#C59B27] flex items-center justify-center text-[#E8C55B] font-anton text-xl">♛</div>
+                <div>
+                    <span class="font-anton text-2xl tracking-wider text-[#1F0F08] block leading-none">CAFÉ ROYALE</span>
+                    <span class="text-[8px] tracking-[0.25em] uppercase text-[#9E7328] font-bold">ROYAL TABLE RESERVATION</span>
+                </div>
+            </a>
+            <a href="/" class="bg-[#3D1E10] hover:bg-[#1F0F08] text-[#E8C55B] border border-[#C59B27] text-[10px] uppercase tracking-widest font-bold px-5 py-2.5 rounded-full transition">
+                ← Back to Home
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 flex-grow w-full">
+        <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="text-[#C59B27] text-sm tracking-[0.3em]">✦ ♛ ✦</span>
+            <h1 class="font-anton text-4xl md:text-5xl uppercase text-[#1F0F08] mt-1 mb-2">Choose Your Café Side & Table</h1>
+            <p class="text-xs text-[#6E4732] font-medium">Explore our four signature lounge zones, preview the ambiance, and lock in your preferred seat.</p>
+        </div>
+
+        {% if booking_message %}
+        <div class="max-w-3xl mx-auto mb-8 bg-[#231108] text-[#F5E6D3] border-2 border-[#C59B27] px-6 py-4 rounded-2xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#E8C55B]">♛ Table Reserved Successfully!</p>
+                <p class="text-xs mt-1">{{ booking_message }}</p>
+            </div>
+            <a href="/#craft-3d" class="shrink-0 bg-[#C59B27] hover:bg-[#E8C55B] text-[#1F0F08] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full transition">
+                Order Coffee Now →
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Visual Café Side Showcase (4 Ambiance Sides) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+            <!-- Side 1: Window Side -->
+            <div class="royal-card rounded-2xl overflow-hidden group">
+                <div class="h-40 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=85" alt="Window Side" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-2.5 left-2.5 bg-[#3D1E10]/90 text-[#E8C55B] text-[9px] font-bold uppercase px-2.5 py-1 rounded-full">Side 01</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-anton text-lg uppercase text-[#1F0F08]">Sunlit Window Side</h3>
+                    <p class="text-[11px] text-[#6E4732] mt-1">Street-view glass facade with natural daylight—ideal for solo reading or coffee dates.</p>
+                </div>
+            </div>
+
+            <!-- Side 2: Royal Lounge -->
+            <div class="royal-card rounded-2xl overflow-hidden group">
+                <div class="h-40 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=85" alt="Royal Lounge" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-2.5 left-2.5 bg-[#3D1E10]/90 text-[#E8C55B] text-[9px] font-bold uppercase px-2.5 py-1 rounded-full">Side 02</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-anton text-lg uppercase text-[#1F0F08]">Royal Velvet Lounge</h3>
+                    <p class="text-[11px] text-[#6E4732] mt-1">Warm chandelier lighting and plush seating near the espresso aroma bar.</p>
+                </div>
+            </div>
+
+            <!-- Side 3: Garden Patio -->
+            <div class="royal-card rounded-2xl overflow-hidden group">
+                <div class="h-40 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=600&q=85" alt="Garden Patio" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-2.5 left-2.5 bg-[#3D1E10]/90 text-[#E8C55B] text-[9px] font-bold uppercase px-2.5 py-1 rounded-full">Side 03</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-anton text-lg uppercase text-[#1F0F08]">Garden Patio Terrace</h3>
+                    <p class="text-[11px] text-[#6E4732] mt-1">Breezy open-air greenery corner for relaxed evening conversations.</p>
+                </div>
+            </div>
+
+            <!-- Side 4: VIP Booth -->
+            <div class="royal-card rounded-2xl overflow-hidden group">
+                <div class="h-40 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=85" alt="VIP Booth" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-2.5 left-2.5 bg-[#3D1E10]/90 text-[#E8C55B] text-[9px] font-bold uppercase px-2.5 py-1 rounded-full">Side 04</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-anton text-lg uppercase text-[#1F0F08]">Private VIP Booth</h3>
+                    <p class="text-[11px] text-[#6E4732] mt-1">Secluded acoustic booth for groups, celebrations, and private meetings.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Interactive Floor Plan & Instant Reservation Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Live Floor Map -->
+            <div class="lg:col-span-7 royal-card rounded-3xl p-6 md:p-8">
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#A8551E]">♛ Live Floor Status</span>
+                        <h2 class="font-anton text-2xl uppercase text-[#1F0F08]">Select a Table from Floor Map</h2>
+                    </div>
+                    <div class="flex items-center gap-3 text-[10px] font-bold">
+                        <span class="flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Available</span>
+                        <span class="flex items-center gap-1 text-red-700"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Reserved</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {% for t in tables %}
+                    <div onclick="{% if not t.is_occupied %}chooseTable('{{ t.id }}', 'Table {{ t.table_number }} ({{ t.seats }} Seats)'){% endif %}"
+                         class="p-4 rounded-2xl border-2 transition {% if t.is_occupied %}bg-red-50/70 border-red-200 opacity-70 cursor-not-allowed{% else %}bg-[#FAF6F0] hover:bg-[#EFE2D0] border-[#DEC6A4] hover:border-[#C59B27] cursor-pointer{% endif %}">
+                        <div class="flex justify-between items-start">
+                            <span class="font-anton text-lg uppercase text-[#1F0F08]">Table {{ t.table_number }}</span>
+                            {% if t.is_occupied %}
+                                <span class="bg-red-600 text-white text-[9px] font-bold uppercase px-2.5 py-0.5 rounded-full">Reserved</span>
+                            {% else %}
+                                <span class="bg-emerald-600 text-white text-[9px] font-bold uppercase px-2.5 py-0.5 rounded-full">Available</span>
+                            {% endif %}
+                        </div>
+                        <p class="text-xs text-[#6E4732] mt-1 font-medium">Capacity: {{ t.seats }} Royal Seats</p>
+                        {% if not t.is_occupied %}
+                            <p class="text-[10px] font-bold text-[#A8551E] mt-2 uppercase tracking-wider">Click to Select →</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Right: Reservation Confirmation Form -->
+            <div class="lg:col-span-5 royal-card rounded-3xl p-6 md:p-8">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#A8551E]">♛ Instant Booking</span>
+                <h2 class="font-anton text-2xl uppercase text-[#1F0F08] mb-4">Complete Reservation</h2>
+
+                <form method="POST" class="space-y-4">
+                    {% csrf_token %}
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Selected Table & Side</label>
+                        <select id="tableSelect" name="table_id" required class="w-full bg-[#FAF6F0] border border-[#D4B483] px-3 py-2.5 rounded-xl text-xs font-bold text-[#1F0F08]">
+                            {% for t in tables %}
+                                {% if not t.is_occupied %}
+                                    <option value="{{ t.id }}">Table {{ t.table_number }} — {{ t.seats }} Seats</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Guest Name</label>
+                        <input type="text" name="guest_name" required
+                               value="{% if user.is_authenticated %}{{ user.first_name|default:user.username }}{% endif %}"
+                               placeholder="Enter your full name"
+                               class="w-full bg-[#FAF6F0] border border-[#D4B483] px-3 py-2.5 rounded-xl text-xs text-[#1F0F08]">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Arrival Time</label>
+                        <select name="booking_time" class="w-full bg-[#FAF6F0] border border-[#D4B483] px-3 py-2.5 rounded-xl text-xs text-[#1F0F08]">
+                            <option value="10:00 AM (Morning Brew)">10:00 AM — Morning Brew</option>
+                            <option value="01:30 PM (Afternoon Lunch)">01:30 PM — Afternoon Lunch</option>
+                            <option value="05:00 PM (Sunset Patisserie)">05:00 PM — Sunset Patisserie</option>
+                            <option value="07:30 PM (Evening Acoustic)">07:30 PM — Evening Acoustic</option>
+                            <option value="09:00 PM (Late Lounge)">09:00 PM — Late Lounge</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Special Preference (Optional)</label>
+                        <input type="text" name="special_note" placeholder="e.g., Quiet corner, Birthday setup..."
+                               class="w-full bg-[#FAF6F0] border border-[#D4B483] px-3 py-2.5 rounded-xl text-xs text-[#1F0F08]">
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#3D1E10] hover:bg-[#1F0F08] text-[#E8C55B] border border-[#C59B27] text-[10px] uppercase tracking-[0.2em] font-bold py-3.5 rounded-full transition shadow-md cursor-pointer">
+                        Confirm Table Reservation ♛
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function chooseTable(tableId, label) {
+            const select = document.getElementById('tableSelect');
+            if (select) {
+                select.value = tableId;
+                select.classList.add('ring-2', 'ring-[#C59B27]');
+                setTimeout(() => select.classList.remove('ring-2', 'ring-[#C59B27]'), 1500);
+            }
+        }
+    </script>
+</body>
+</html>

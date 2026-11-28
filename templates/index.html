@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAFÉ ROYALE | Luxury Roastery & 3D Brew Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Three.js Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F8F2EA;
+            color: #1F0F08;
+        }
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.03em;
+        }
+        .royal-card {
+            background: #FFFFFF;
+            border: 1px solid #DEC6A4;
+            box-shadow: 0 18px 40px -15px rgba(58, 30, 16, 0.12), inset 0 0 0 4px #FAF6F0;
+        }
+        @keyframes beanFloatSlow {
+            0%, 100% { transform: translateY(0px) rotate(14deg); }
+            50% { transform: translateY(-10px) rotate(22deg); }
+        }
+        @keyframes beanFloatReverse {
+            0%, 100% { transform: translateY(0px) rotate(-18deg); }
+            50% { transform: translateY(10px) rotate(-10deg); }
+        }
+        .bean-float-1 { animation: beanFloatSlow 5s ease-in-out infinite; }
+        .bean-float-2 { animation: beanFloatReverse 5.5s ease-in-out infinite; }
+
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Primary Royal Roasted Brown Buttons */
+        a.bg-\[\#3D1E10\],
+        button.bg-\[\#3D1E10\] {
+            background-color: #5C2E16 !important;
+            border-color: #FDE68A !important;
+            color: #FEF08A !important;
+            box-shadow: 0 6px 16px -4px rgba(92, 46, 22, 0.35) !important;
+        }
+        a.bg-\[\#3D1E10\]:hover,
+        button.bg-\[\#3D1E10\]:hover {
+            background-color: #3E1D0C !important;
+            color: #FFFFFF !important;
+        }
+
+        /* "+ Add to Order", "+ Box of 4", "View Stars" & "Print" Buttons -> Warm Caramel Brown */
+        a.bg-\[\#C59B27\],
+        button.bg-\[\#C59B27\] {
+            background-color: #8C4A22 !important;
+            border: 1px solid #FDE68A !important;
+            color: #FEF9C3 !important;
+        }
+        a.bg-\[\#C59B27\]:hover,
+        button.bg-\[\#C59B27\]:hover {
+            background-color: #5C2E16 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Secondary Cream Buttons */
+        a.bg-white,
+        button.bg-white {
+            background-color: #FFFDF7 !important;
+            border-color: #5C2E16 !important;
+            color: #5C2E16 !important;
+        }
+        a.bg-white:hover,
+        button.bg-white:hover {
+            background-color: #5C2E16 !important;
+            color: #FEF08A !important;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printableReceipt, #printableReceipt * { visibility: visible; }
+            #printableReceipt {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 1px solid #000 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Top Royal Gold Bar -->
+    <div class="bg-[#231108] text-[#F5E6D3] border-b border-[#C59B27]/50 py-2 px-6 text-[11px]">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span class="tracking-[0.2em] uppercase text-[10px] font-semibold text-[#E8C55B]">♛ ROYAL LOYALTY CLUB: COLLECT 5 STARS FOR A COMPLIMENTARY SIGNATURE BREW</span>
+            <div class="flex items-center space-x-5 text-xs">
+                <span>🕒 Mon–Sun: 7:00 AM – 10:00 PM</span>
+                <span class="hidden md:inline text-[#E8C55B] font-medium">• Dhaka Flagship Lounge</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#DEC6A4] shadow-2xs">
+        <div class="max-w-6xl mx-auto px-6 py-3.5 flex justify-between items-center gap-4">
+            <a href="#home" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-10 h-10 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] flex items-center justify-center text-[#FEF08A] font-anton text-xl shadow-md">
+                    ♛
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-anton text-2xl tracking-wider text-[#1F0F08] group-hover:text-[#A8551E] transition whitespace-nowrap">CAFÉ ROYALE</span>
+                    <span class="text-[8px] tracking-[0.28em] uppercase text-[#9E7328] mt-0.5 font-bold whitespace-nowrap">COFFEE & ARTISAN PATISSERIE</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#3D1E10]">
+                <a href="#home" class="hover:text-[#A8551E] transition whitespace-nowrap">Home</a>
+                <a href="#why-us" class="hover:text-[#A8551E] transition whitespace-nowrap">Heritage</a>
+                <a href="#craft-3d" class="hover:text-[#A8551E] transition whitespace-nowrap">3D Studio</a>
+                <button type="button" onclick="openMenuPoster()" class="hover:text-[#A8551E] transition uppercase tracking-[0.14em] font-semibold cursor-pointer whitespace-nowrap">Menu ♛</button>
+                <a href="/orders/" class="hover:text-[#A8551E] transition whitespace-nowrap">My Stars ★</a>
+                <a href="#reviews" class="hover:text-[#A8551E] transition whitespace-nowrap">Reviews</a>
+                {% if user.is_staff %}
+                    <a href="/barista/" class="text-[#A8551E] font-bold hover:underline transition whitespace-nowrap">Barista Desk</a>
+                {% endif %}
+            </nav>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <!-- Live Royal Cart Button -->
+                <button type="button" onclick="toggleCartDrawer()" class="relative bg-[#5C2E16] hover:bg-[#3E1D0C] text-[#FEF08A] border border-[#FDE68A] text-[10px] uppercase tracking-[0.14em] font-bold px-4 py-2 rounded-full transition shadow-sm cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+                    <span>🛒 Cart</span>
+                    <span id="cartCountBadge" class="bg-[#FDE68A] text-[#3E1D0C] text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                {% if user.is_authenticated %}
+                    <a href="/orders/" class="bg-[#FAF6F0] hover:bg-[#EFE2D0] text-[#3D1E10] border border-[#C59B27] text-[10px] uppercase tracking-[0.14em] font-bold px-4 py-2 rounded-full transition whitespace-nowrap">
+                        ♛ {{ user.first_name|default:user.username }} ({{ user_stars }} ★)
+                    </a>
+                    <a href="/logout/" class="text-[10px] uppercase tracking-wider font-bold text-[#8C5A3C] hover:text-red-700 px-2 py-1.5 whitespace-nowrap">
+                        Logout
+                    </a>
+                {% else %}
+                    <a href="/auth/" class="bg-white hover:bg-[#FAF6F0] text-[#3D1E10] border border-[#3D1E10] text-[10px] uppercase tracking-[0.15em] font-bold px-4 py-2 rounded-full transition whitespace-nowrap">
+                        Member Login
+                    </a>
+                    <a href="#craft-3d" class="bg-[#3D1E10] hover:bg-[#1F0F08] text-[#E8C55B] border border-[#C59B27] text-[10px] uppercase tracking-[0.15em] font-bold px-5 py-2 rounded-full transition shadow-sm whitespace-nowrap">
+                        Order Now
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Clean Royal Hero Section -->
+    <section id="home" class="relative bg-gradient-to-br from-[#FAF5EE] via-[#EFE2D0] to-[#E2CEB5] border-b-2 border-[#D4B483] overflow-hidden">
+        <div class="absolute right-[-80px] top-[-80px] w-[420px] h-[420px] rounded-full border border-[#C59B27]/30 pointer-events-none"></div>
+        <div class="absolute right-[-40px] top-[-40px] w-[340px] h-[340px] rounded-full border border-dashed border-[#A8551E]/25 pointer-events-none"></div>
+        <div class="absolute left-6 top-6 w-20 h-20 border-t-2 border-l-2 border-[#C59B27]/60 rounded-tl-3xl pointer-events-none"></div>
+        <div class="absolute right-6 bottom-6 w-20 h-20 border-b-2 border-r-2 border-[#C59B27]/60 rounded-br-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-6 py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-6 text-left">
+                <div class="inline-flex items-center gap-2 bg-white border border-[#C59B27] px-4 py-1.5 rounded-full mb-5 shadow-sm">
+                    <span class="text-[#C59B27] text-xs">♛</span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#3D1E10]">Est. 2026 • Royal Roastery</span>
+                </div>
+
+                <h1 class="font-anton text-6xl sm:text-7xl uppercase text-[#1F0F08] leading-[0.98] mb-5 tracking-wide">
+                    SIP THE <span class="text-[#A8551E]">ROYAL</span><br>
+                    ART OF <span class="underline decoration-[#C59B27] decoration-4 underline-offset-8">COFFEE.</span>
+                </h1>
+
+                <p class="text-xs sm:text-sm text-[#4A2E20] max-w-md leading-relaxed mb-7 font-medium bg-white/60 backdrop-blur-xs p-4 rounded-2xl border border-[#DEC6A4]">
+                    Experience single-origin roasted beans, flaky French croissants, and decadent chocolate patisserie. Customize your brew in real-time 3D or order fresh bakery snacks directly.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="#craft-3d" class="bg-[#3D1E10] hover:bg-[#1F0F08] text-white border-2 border-[#C59B27] text-[10px] uppercase tracking-[0.2em] font-bold px-7 py-3.5 rounded-full transition transform hover:-translate-y-0.5 shadow-lg">
+                        Launch 3D Builder ☕
+                    </a>
+                    <button type="button" onclick="openMenuPoster()" class="bg-white hover:bg-[#FAF6F0] text-[#3D1E10] border border-[#3D1E10] text-[10px] uppercase tracking-[0.2em] font-bold px-7 py-3.5 rounded-full transition transform hover:-translate-y-0.5 shadow-sm cursor-pointer">
+                        View Menu Card ♛
+                    </button>
+                </div>
+
+                <div class="mt-8 grid grid-cols-3 gap-3 max-w-md bg-white/90 p-4 rounded-2xl border border-[#C59B27]/50 shadow-sm">
+                    <div class="text-center">
+                        <p class="font-anton text-2xl text-[#1F0F08]">100%</p>
+                        <p class="text-[9px] uppercase tracking-widest text-[#8C5A3C] font-bold">Arabica Beans</p>
+                    </div>
+                    <div class="text-center border-x border-[#DEC6A4]">
+                        <p class="font-anton text-2xl text-[#A8551E]">3D CUP</p>
+                        <p class="text-[9px] uppercase tracking-widest text-[#8C5A3C] font-bold">Live Preview</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-anton text-2xl text-[#B5891E]">5 STARS</p>
+                        <p class="text-[9px] uppercase tracking-widest text-[#8C5A3C] font-bold">Free Coffee</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="relative mx-auto max-w-md rounded-3xl p-3 royal-card group">
+                    <div class="absolute -top-4 -right-4 z-20 w-16 h-16 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] text-[#FEF08A] flex flex-col items-center justify-center shadow-lg rotate-12">
+                        <span class="text-xs">♛</span>
+                        <span class="font-anton text-[10px] tracking-wider leading-none">FRESH</span>
+                        <span class="text-[7px] uppercase tracking-widest">BAKE</span>
+                    </div>
+
+                    <div class="rounded-2xl overflow-hidden relative">
+                        {% if hero_banner_url %}
+                            <img src="{{ hero_banner_url }}?v=8"
+                                 alt="Artisan Croissants and Espresso"
+                                 class="w-full h-[450px] md:h-[480px] object-cover object-center group-hover:scale-105 transition duration-700">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=90"
+                                 alt="Artisan Croissants and Espresso"
+                                 class="w-full h-[450px] md:h-[480px] object-cover object-center">
+                        {% endif %}
+
+                        <div class="absolute bottom-4 left-4 right-4 bg-[#FAF6F0]/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-xl border border-[#C59B27] flex items-center justify-between">
+                            <div>
+                                <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Royal Morning Pairing</span>
+                                <h3 class="font-anton text-lg tracking-wide text-[#1F0F08] uppercase">Butter Croissant & Rosetta Latte</h3>
+                            </div>
+                            <span class="bg-[#5C2E16] text-[#FEF08A] text-xs font-bold px-3.5 py-1.5 rounded-full border border-[#C59B27]/50 whitespace-nowrap">৳ 450</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Confirmation & 5-Star Milestone Celebration Banner -->
+    {% if message %}
+    <div class="max-w-3xl mx-auto mt-8 px-6">
+        <div class="{% if reward_unlocked %}bg-[#231108] text-[#F5E6D3] border-2 border-[#C59B27]{% else %}bg-white text-[#1F0F08] border-l-4 border-[#C59B27]{% endif %} px-6 py-4 rounded-2xl shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="min-w-0">
+                <p class="text-[11px] font-bold uppercase tracking-wider {% if reward_unlocked %}text-[#E8C55B]{% else %}text-[#A8551E]{% endif %}">
+                    {% if reward_unlocked %}🎉 MILESTONE UNLOCKED • FREE COFFEE REWARD!{% else %}♛ Royal Update{% endif %}
+                </p>
+                <p class="text-xs mt-1 leading-relaxed {% if reward_unlocked %}text-[#F5E6D3]{% else %}text-[#4A2E20]{% endif %}">{{ message }}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                {% if receipt_data %}
+                <button type="button" onclick="openReceiptModal()" class="bg-[#3D1E10] hover:bg-black text-[#E8C55B] border border-[#C59B27] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full transition cursor-pointer">
+                    🧾 Receipt
+                </button>
+                {% endif %}
+                <a href="/orders/" class="whitespace-nowrap bg-[#C59B27] hover:bg-[#E8C55B] text-[#1F0F08] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full transition">
+                    Track Order ★ →
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Why Choose Us? -->
+    <section id="why-us" class="relative max-w-6xl mx-auto px-6 py-20 reveal-section">
+        <div class="text-center max-w-lg mx-auto mb-12">
+            <span class="text-[#C59B27] text-sm tracking-[0.3em]">✦ ♛ ✦</span>
+            <h2 class="font-anton text-4xl md:text-5xl uppercase text-[#1F0F08] mt-1 mb-2">Why Choose Café Royale?</h2>
+            <p class="text-xs text-[#6E4732] font-medium">Crafted for connoisseurs of fine espresso, rich chocolate desserts, and royal hospitality.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="royal-card rounded-2xl overflow-hidden text-center pb-6 group transition hover:-translate-y-2 duration-300">
+                <div class="h-56 overflow-hidden relative">
+                    {% if card_latte_url %}
+                        <img src="{{ card_latte_url }}?v=8" alt="Quality Coffee" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=85" alt="Quality Coffee" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    {% endif %}
+                </div>
+                <div class="px-6 pt-5">
+                    <h3 class="font-anton text-xl uppercase text-[#1F0F08] mb-1.5">Quality Artisan Coffee</h3>
+                    <p class="text-[11px] text-[#6E4732] leading-relaxed mb-4">We roast single-origin Arabica beans and brew every custom cup to velvety perfection.</p>
+                    <a href="#craft-3d" class="inline-block bg-[#3D1E10] hover:bg-[#1F0F08] text-white border border-[#C59B27]/50 text-[9px] uppercase tracking-[0.16em] font-semibold px-5 py-2 rounded-full transition">
+                        Customize Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: Clicking opens your menu card image -->
+            <div class="royal-card rounded-2xl overflow-hidden text-center pb-6 group transition hover:-translate-y-2 duration-300">
+                <div class="h-56 overflow-hidden relative cursor-pointer" onclick="openMenuPoster()">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=90"
+                         alt="Belgian Chocolate Ganache Cake"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <span class="absolute top-3 right-3 bg-[#5C2E16]/95 text-[#FEF08A] text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Bestseller</span>
+                </div>
+                <div class="px-6 pt-5">
+                    <h3 class="font-anton text-xl uppercase text-[#1F0F08] mb-1.5">Fresh & Delicious</h3>
+                    <p class="text-[11px] text-[#6E4732] leading-relaxed mb-4">Indulge in our signature cinnamon rolls, herb focaccia, fudge, and brookie boxes baked fresh daily.</p>
+                    <button type="button" onclick="openMenuPoster()" class="inline-block bg-[#3D1E10] hover:bg-[#1F0F08] text-[#E8C55B] border border-[#C59B27] text-[9px] uppercase tracking-[0.16em] font-semibold px-5 py-2 rounded-full transition cursor-pointer">
+                        View Menu Card ♛
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Book Table opens separate /book-table/ page -->
+            <div class="royal-card rounded-2xl overflow-hidden text-center pb-6 group transition hover:-translate-y-2 duration-300">
+                <div class="h-56 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=85" alt="Royal Lounge Atmosphere" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                </div>
+                <div class="px-6 pt-5">
+                    <h3 class="font-anton text-xl uppercase text-[#1F0F08] mb-1.5">Royal Lounge Vibe</h3>
+                    <p class="text-[11px] text-[#6E4732] leading-relaxed mb-4">Reserve your private booth or window table in advance for work, dates, or peaceful escapes.</p>
+                    <a href="/book-table/" class="inline-block bg-[#3D1E10] hover:bg-[#1F0F08] text-[#E8C55B] border border-[#C59B27] text-[9px] uppercase tracking-[0.16em] font-semibold px-5 py-2 rounded-full transition">
+                        Book Table ♛
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive 3D Coffee Builder -->
+    <section id="craft-3d" class="bg-[#EFE2D0] py-20 border-y-2 border-[#D4B483] relative overflow-hidden reveal-section">
+        {% if coffee_bean_url %}
+            <img src="{{ coffee_bean_url }}?v=8" alt="Realistic Roasted Bean" class="bean-float-1 absolute top-24 left-8 xl:left-20 w-16 h-16 object-contain pointer-events-none drop-shadow-lg hidden lg:block z-10">
+            <img src="{{ coffee_bean_url }}?v=8" alt="Realistic Roasted Bean" class="bean-float-2 absolute bottom-20 right-8 xl:right-20 w-20 h-20 object-contain pointer-events-none drop-shadow-lg hidden lg:block z-10">
+        {% endif %}
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-lg mx-auto mb-10">
+                <span class="text-[#A8551E] text-xs uppercase tracking-[0.25em] font-bold">♛ Interactive 3D Studio</span>
+                <h2 class="font-anton text-4xl md:text-5xl uppercase text-[#1F0F08] mt-1 mb-2">Craft Your Coffee & Table</h2>
+                <p class="text-xs text-[#6E4732] font-medium">Customize your brew in 3D, pay via Cash, bKash, or Nagad, or add your custom cup to your Royal Cart.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden royal-card">
+                <div class="lg:col-span-5 bg-[#FAF6F0] p-6 flex flex-col justify-between items-center border-b lg:border-b-0 lg:border-r border-[#DEC6A4] relative overflow-hidden">
+                    <div class="w-full flex justify-between items-center z-10">
+                        <span class="text-[9px] uppercase tracking-widest text-[#FEF08A] bg-[#5C2E16] px-3 py-1 rounded-full font-semibold">Live 3D Preview</span>
+                        <span id="cupLabel" class="text-[11px] font-bold text-[#3D1E10]">Espresso • Regular</span>
+                    </div>
+
+                    <div id="coffee-3d-canvas" class="w-full h-[260px] flex items-center justify-center cursor-grab active:cursor-grabbing relative z-0"></div>
+
+                    <div class="w-full bg-white px-3 py-2 rounded-xl border border-[#DEC6A4] text-center z-10">
+                        <p class="text-[10px] text-[#6E4732] font-medium">Drag left/right to rotate 360° • Live crema tone preview</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 p-6 md:p-8 bg-white">
+                    <form method="POST" class="space-y-3.5">
+                        {% csrf_token %}
+                        <input type="hidden" name="order_source" value="studio">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Member Account</label>
+                                {% if user.is_authenticated %}
+                                    <input type="text" value="{{ user.first_name|default:user.username }} (Verified ★)" readonly
+                                           class="w-full bg-[#EFE2D0]/60 border border-[#C59B27] px-3 py-2 rounded-lg text-xs font-bold text-[#3D1E10]">
+                                {% else %}
+                                    <a href="/auth/?next=/#craft-3d" class="block w-full text-center bg-[#FAF6F0] hover:bg-[#EFE2D0] border border-[#C59B27] px-3 py-2 rounded-lg text-xs font-bold text-[#A8551E] whitespace-nowrap">
+                                        Sign In to Collect Stars ★ →
+                                    </a>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Select Table</label>
+                                <select name="table" required class="w-full bg-[#FAF6F0] border border-[#D4B483] focus:border-[#A8551E] focus:outline-none px-3 py-2 rounded-lg text-xs text-[#1F0F08] font-medium">
+                                    {% for t in tables %}
+                                        <option value="{{ t.id }}">Table {{ t.table_number }} — {{ t.seats }} Seats</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Coffee Base</label>
+                                <select id="coffeeSelect" name="coffee_type" onchange="updateCupVisuals(); updateLiveBill();" class="w-full bg-[#FAF6F0] border border-[#D4B483] focus:border-[#A8551E] focus:outline-none px-2.5 py-2 rounded-lg text-xs text-[#1F0F08]">
+                                    <option value="Espresso">Espresso (৳220)</option>
+                                    <option value="Latte">Velvet Latte (৳320)</option>
+                                    <option value="Cappuccino">Cappuccino (৳300)</option>
+                                    <option value="Americano">Americano (৳250)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Milk Type</label>
+                                <select id="milkSelect" name="milk_type" onchange="updateCupVisuals(); updateLiveBill();" class="w-full bg-[#FAF6F0] border border-[#D4B483] focus:border-[#A8551E] focus:outline-none px-2.5 py-2 rounded-lg text-xs text-[#1F0F08]">
+                                    <option value="Regular">Regular Dairy</option>
+                                    <option value="Oat">Organic Oat (+৳60)</option>
+                                    <option value="Almond">Almond (+৳70)</option>
+                                    <option value="None">Black (No Milk)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Flavor Syrup</label>
+                                <select id="flavorSelect" name="flavor" onchange="updateCupVisuals(); updateLiveBill();" class="w-full bg-[#FAF6F0] border border-[#D4B483] focus:border-[#A8551E] focus:outline-none px-2.5 py-2 rounded-lg text-xs text-[#1F0F08]">
+                                    <option value="None">Pure Roast</option>
+                                    <option value="Caramel">Caramel (+৳40)</option>
+                                    <option value="Vanilla">Vanilla (+৳40)</option>
+                                    <option value="Hazelnut">Hazelnut (+৳50)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Optional Snacks Pairing</label>
+                            <select id="snacksSelect" name="snacks" onchange="updateLiveBill()" class="w-full bg-[#FAF6F0] border border-[#D4B483] focus:border-[#A8551E] focus:outline-none px-3 py-2 rounded-lg text-xs text-[#1F0F08] font-medium">
+                                <option value="No Snacks">No Snacks (Coffee Only)</option>
+                                <option value="Classic Cream Roll (+৳450)">Classic Cream Roll (+৳450)</option>
+                                <option value="Oreos Crush Roll (+৳500)">Oreos Crush Roll (+৳500)</option>
+                                <option value="Biscoff Affair Roll (+৳500)">Biscoff Affair Roll (+৳500)</option>
+                                <option value="Garlic & Herb Glow Focaccia (+৳600)">Garlic & Herb Glow Focaccia (+৳600)</option>
+                                <option value="Berry Bliss Focaccia (+৳700)">Berry Bliss Focaccia (+৳700)</option>
+                                <option value="The Original Fudge Box of 4 (+৳900)">The Original Fudge — Box of 4 (+৳900)</option>
+                                <option value="The Original Brookie Box of 4 (+৳1,000)">The Original Brookie — Box of 4 (+৳1,000)</option>
+                                {% for item in menu_items %}
+                                    <option value="{{ item.name }} (+৳{{ item.price }})">{{ item.name }} (+৳{{ item.price }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Payment Method (Cash / bKash / Nagad) -->
+                        <div class="bg-[#FAF6F0] border border-[#D4B483] rounded-xl p-3 space-y-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20]">Payment Method</label>
+                            <div class="grid grid-cols-3 gap-2 text-[11px] font-bold">
+                                <label class="flex items-center justify-center gap-1.5 bg-white border border-[#D4B483] rounded-lg py-2 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="Cash" checked onchange="toggleTrxBox(this)"> 💵 Cash
+                                </label>
+                                <label class="flex items-center justify-center gap-1.5 bg-pink-50 border border-pink-300 text-pink-800 rounded-lg py-2 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="bKash" onchange="toggleTrxBox(this)"> 📱 bKash
+                                </label>
+                                <label class="flex items-center justify-center gap-1.5 bg-orange-50 border border-orange-300 text-orange-800 rounded-lg py-2 cursor-pointer">
+                                    <input type="radio" name="payment_method" value="Nagad" onchange="toggleTrxBox(this)"> 📲 Nagad
+                                </label>
+                            </div>
+                            <div class="trx-box hidden pt-1">
+                                <p class="text-[10px] text-[#5C2E16] font-semibold mb-1">Send Payment to Café Royale Merchant: <strong>01700-000000</strong></p>
+                                <input type="text" name="transaction_id" placeholder="Enter bKash / Nagad TrxID (e.g. 9G7H2K1L)" class="w-full bg-white border border-[#C59B27] px-3 py-1.5 rounded-lg text-xs">
+                            </div>
+                        </div>
+
+                        <!-- Live Bill Summary Box -->
+                        <div class="bg-[#FAF6F0] border border-[#C59B27] rounded-xl px-4 py-3 flex items-center justify-between">
+                            <div>
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-[#8C5A3C] block">Estimated Total Bill</span>
+                                <span id="billBreakdown" class="text-[11px] text-[#4A2E20] font-medium">Espresso ৳220 • Milk +৳0 • Syrup +৳0 • Snacks +৳0</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="liveTotalBill" class="font-anton text-2xl text-[#3D1E10] tracking-wide">৳ 220</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+                            <button type="submit" class="flex-1 bg-[#3D1E10] hover:bg-[#1F0F08] text-white border border-[#C59B27] text-[10px] uppercase tracking-[0.18em] font-bold py-3 px-4 rounded-full transition transform hover:-translate-y-0.5 shadow-md cursor-pointer">
+                                Confirm Order & Collect Star ★
+                            </button>
+                            <button type="button" onclick="addCustomCoffeeToCart()" class="bg-[#C59B27] text-[#1F0F08] text-[10px] uppercase tracking-[0.15em] font-bold py-3 px-5 rounded-full transition shadow-sm cursor-pointer whitespace-nowrap">
+                                + Add Cup to Cart 🛒
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Menu Highlights (Editorial Zig-Zag Bakery & Coffee Menu with Direct Cart Add) -->
+    <section id="menu" class="max-w-5xl mx-auto px-6 py-20 reveal-section">
+        <!-- Live Café Offers Strip -->
+        <div class="mb-12 bg-gradient-to-r from-[#3E1D0C] via-[#5C2E16] to-[#3E1D0C] text-[#FEF9C3] border-2 border-[#C59B27] rounded-2xl p-4 shadow-md flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🎁</span>
+                <div>
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#FDE68A] block">♛ Today's Café Royale Offers</span>
+                    <p class="text-xs font-medium">
+                        {% if offers %}
+                            {% for o in offers %}{{ o.title }} ({{ o.description }}){% if not forloop.last %} • {% endif %}{% endfor %}
+                        {% else %}
+                            Collect 5 Stars for a FREE Signature Brew ★ • Pay easily via bKash, Nagad, or Cash in your Royal Cart!
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            <button type="button" onclick="toggleCartDrawer()" class="shrink-0 bg-[#FDE68A] hover:bg-white text-[#3E1D0C] text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-full transition cursor-pointer">
+                Open My Cart 🛒
+            </button>
+        </div>
+
+        <div class="text-center max-w-lg mx-auto mb-14">
+            <span class="text-[#C59B27] text-sm tracking-[0.3em]">✦ ♛ ✦</span>
+            <h2 class="font-anton text-4xl md:text-5xl uppercase text-[#1F0F08] mt-1 mb-2">Our Royal Bakery & Menu</h2>
+            <div class="w-24 h-1 bg-[#5C2E16] mx-auto mb-3"></div>
+            <p class="text-xs text-[#6E4732] font-medium">Click "+ Add to Order" on any item to add it to your cart and order snacks directly (with or without coffee).</p>
+            <button type="button" onclick="openMenuPoster()" class="mt-3 inline-flex items-center gap-1.5 bg-[#3D1E10] text-[#E8C55B] border border-[#C59B27] px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[#1F0F08] transition cursor-pointer shadow-sm">
+                <span>📜 View Full Illustrated Menu Card</span>
+            </button>
+        </div>
+
+        <div class="space-y-8">
+            <!-- Item 1: Classic Cream -->
+            <div class="royal-card rounded-3xl p-5 md:p-6 flex flex-col sm:flex-row items-center justify-between gap-6 group hover:-translate-y-1 transition duration-300">
+                <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-lg shrink-0">
+                    <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=500&q=85" alt="Classic Cream Cinnamon Roll" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="flex-grow text-center sm:text-left">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Signature Roll</span>
+                    <h3 class="font-anton text-2xl uppercase text-[#1F0F08] tracking-wide mt-0.5">Classic Cream</h3>
+                    <p class="text-xs text-[#5C3A28] leading-relaxed mt-1 max-w-md">
+                        Our signature cinnamon roll, generously layered with cinnamon sugar and finished with a smooth, tangy cream cheese glaze.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center gap-2.5 shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] text-[#FEF08A] flex flex-col items-center justify-center shadow-md">
+                        <span class="text-[9px] uppercase tracking-wider font-semibold">BDT</span>
+                        <span class="font-anton text-xl tracking-wide leading-none">৳ 450</span>
+                    </div>
+                    <button type="button" onclick="selectBakeryItem('Classic Cream Roll (+৳450)')" class="bg-[#C59B27] hover:bg-[#3D1E10] text-[#1F0F08] hover:text-[#E8C55B] font-bold text-[10px] uppercase tracking-wider px-4 py-1.5 rounded-full transition shadow-sm cursor-pointer">
+                        + Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 2: Oreos Crush -->
+            <div class="royal-card rounded-3xl p-5 md:p-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-6 group hover:-translate-y-1 transition duration-300">
+                <div class="flex flex-col items-center gap-2.5 shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] text-[#FEF08A] flex flex-col items-center justify-center shadow-md">
+                        <span class="text-[9px] uppercase tracking-wider font-semibold">BDT</span>
+                        <span class="font-anton text-xl tracking-wide leading-none">৳ 500</span>
+                    </div>
+                    <button type="button" onclick="selectBakeryItem('Oreos Crush Roll (+৳500)')" class="bg-[#C59B27] hover:bg-[#3D1E10] text-[#1F0F08] hover:text-[#E8C55B] font-bold text-[10px] uppercase tracking-wider px-4 py-1.5 rounded-full transition shadow-sm cursor-pointer">
+                        + Add to Order
+                    </button>
+                </div>
+                <div class="flex-grow text-center sm:text-right">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Cookies & Cream</span>
+                    <h3 class="font-anton text-2xl uppercase text-[#1F0F08] tracking-wide mt-0.5">Oreos Crush</h3>
+                    <p class="text-xs text-[#5C3A28] leading-relaxed mt-1 max-w-md sm:ml-auto">
+                        A decadent cinnamon roll topped with creamy Oreo goodness and plenty of dark cookie crunch.
+                    </p>
+                </div>
+                <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-lg shrink-0">
+                    <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=500&q=85" alt="Oreos Crush" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+            </div>
+
+            <!-- Item 3: Biscoff Affair -->
+            <div class="royal-card rounded-3xl p-5 md:p-6 flex flex-col sm:flex-row items-center justify-between gap-6 group hover:-translate-y-1 transition duration-300">
+                <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-lg shrink-0">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=85" alt="Biscoff Affair" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="flex-grow text-center sm:text-left">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Caramelised Lotus</span>
+                    <h3 class="font-anton text-2xl uppercase text-[#1F0F08] tracking-wide mt-0.5">Biscoff Affair</h3>
+                    <p class="text-xs text-[#5C3A28] leading-relaxed mt-1 max-w-md">
+                        Buttery cinnamon, silky Biscoff spread, and that unmistakable caramelised Biscoff crunch in every bite.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center gap-2.5 shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] text-[#FEF08A] flex flex-col items-center justify-center shadow-md">
+                        <span class="text-[9px] uppercase tracking-wider font-semibold">BDT</span>
+                        <span class="font-anton text-xl tracking-wide leading-none">৳ 500</span>
+                    </div>
+                    <button type="button" onclick="selectBakeryItem('Biscoff Affair Roll (+৳500)')" class="bg-[#C59B27] hover:bg-[#3D1E10] text-[#1F0F08] hover:text-[#E8C55B] font-bold text-[10px] uppercase tracking-wider px-4 py-1.5 rounded-full transition shadow-sm cursor-pointer">
+                        + Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 4: Garlic & Herb Glow -->
+            <div class="royal-card rounded-3xl p-5 md:p-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-6 group hover:-translate-y-1 transition duration-300">
+                <div class="flex flex-col items-center gap-2.5 shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] text-[#FEF08A] flex flex-col items-center justify-center shadow-md">
+                        <span class="text-[9px] uppercase tracking-wider font-semibold">BDT</span>
+                        <span class="font-anton text-xl tracking-wide leading-none">৳ 600</span>
+                    </div>
+                    <button type="button" onclick="selectBakeryItem('Garlic & Herb Glow Focaccia (+৳600)')" class="bg-[#C59B27] hover:bg-[#3D1E10] text-[#1F0F08] hover:text-[#E8C55B] font-bold text-[10px] uppercase tracking-wider px-4 py-1.5 rounded-full transition shadow-sm cursor-pointer">
+                        + Add to Order
+                    </button>
+                </div>
+                <div class="flex-grow text-center sm:text-right">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Savory Artisan Bake</span>
+                    <h3 class="font-anton text-2xl uppercase text-[#1F0F08] tracking-wide mt-0.5">Garlic & Herb Glow</h3>
+                    <p class="text-xs text-[#5C3A28] leading-relaxed mt-1 max-w-md sm:ml-auto">
+                        Fragrant garlic, aromatic herbs, and extra virgin olive oil baked into fluffy, golden focaccia.
+                    </p>
+                </div>
+                <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-lg shrink-0">
+                    <img src="https://images.unsplash.com/photo-1573140401552-3fab0b24306f?auto=format&fit=crop&w=500&q=85" alt="Garlic & Herb Focaccia" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+            </div>
+
+            <!-- Item 5: Berry Bliss -->
+            <div class="royal-card rounded-3xl p-5 md:p-6 flex flex-col sm:flex-row items-center justify-between gap-6 group hover:-translate-y-1 transition duration-300">
+                <div class="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-lg shrink-0">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=85" alt="Berry Bliss Focaccia" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="flex-grow text-center sm:text-left">
+                    <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-[#A8551E]">♛ Sweet Blueberry Bake</span>
+                    <h3 class="font-anton text-2xl uppercase text-[#1F0F08] tracking-wide mt-0.5">Berry Bliss</h3>
+                    <p class="text-xs text-[#5C3A28] leading-relaxed mt-1 max-w-md">
+                        A delightful sweet take on focaccia, combining pillowy bread with juicy blueberries for a beautifully unexpected bite.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center gap-2.5 shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-[#5C2E16] border-2 border-[#C59B27] text-[#FEF08A] flex flex-col items-center justify-center shadow-md">
+                        <span class="text-[9px] uppercase tracking-wider font-semibold">BDT</span>
+                        <span class="font-anton text-xl tracking-wide leading-none">৳ 700</span>
+                    </div>
+                    <button type="button" onclick="selectBakeryItem('Berry Bliss Focaccia (+৳700)')" class="bg-[#C59B27] hover:bg-[#3D1E10] text-[#1F0F08] hover:text-[#E8C55B] font-bold text-[10px] uppercase tracking-wider px-4 py-1.5 rounded-full transition shadow-sm cursor-pointer">
+                        + Add to Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 6 & 7: Fudge & Brookie Gift Boxes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <!-- The Original Fudge -->
+                <div class="royal-card rounded-3xl p-6 flex items-center gap-5 group hover:-translate-y-1 transition duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-md shrink-0">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=85" alt="The Original Fudge" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div>
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-[#A8551E]">♛ Chocolate Box</span>
+                        <h3 class="font-anton text-xl uppercase text-[#1F0F08]">The Original Fudge</h3>
+                        <p class="text-[11px] text-[#5C3A28] leading-relaxed mt-1">
+                            Rich, fudgy, and intensely chocolatey with a delicate crust and gooey centre.
+                        </p>
+                        <div class="mt-2.5 flex flex-wrap gap-2 text-[10px] font-bold">
+                            <button type="button" onclick="selectBakeryItem('The Original Fudge Box of 4 (+৳900)')" class="bg-[#C59B27] px-3 py-1 rounded-full transition cursor-pointer">
+                                + Box of 4 (৳900)
+                            </button>
+                            <button type="button" onclick="selectBakeryItem('The Original Fudge Box of 6 (+৳1,200)')" class="bg-[#C59B27] px-3 py-1 rounded-full transition cursor-pointer">
+                                + Box of 6 (৳1,200)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Original Brookie -->
+                <div class="royal-card rounded-3xl p-6 flex items-center gap-5 group hover:-translate-y-1 transition duration-300">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-[#FAF6F0] shadow-md shrink-0">
+                        <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=500&q=85" alt="The Original Brookie" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div>
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-[#A8551E]">♛ Brownie × Cookie</span>
+                        <h3 class="font-anton text-xl uppercase text-[#1F0F08]">The Original Brookie</h3>
+                        <p class="text-[11px] text-[#5C3A28] leading-relaxed mt-1">
+                            Fudgy brownie meets a soft, chewy cookie. Chocolatey, buttery, and utterly indulgent.
+                        </p>
+                        <div class="mt-2.5 flex flex-wrap gap-2 text-[10px] font-bold">
+                            <button type="button" onclick="selectBakeryItem('The Original Brookie Box of 4 (+৳1,000)')" class="bg-[#C59B27] px-3 py-1 rounded-full transition cursor-pointer">
+                                + Box of 4 (৳1,000)
+                            </button>
+                            <button type="button" onclick="selectBakeryItem('The Original Brookie Box of 6 (+৳1,250)')" class="bg-[#C59B27] px-3 py-1 rounded-full transition cursor-pointer">
+                                + Box of 6 (৳1,250)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Us Today & Royal Events Collage -->
+    <section id="events" class="bg-[#EFE2D0] py-20 border-t-2 border-[#D4B483] reveal-section">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-[#A8551E] text-xs font-bold uppercase tracking-widest">♛ Royal Hospitality</span>
+                    <h2 class="font-anton text-4xl md:text-5xl uppercase text-[#1F0F08] mt-1 mb-2">Visit Us Today</h2>
+                    <div class="w-14 h-1 bg-[#C59B27] mb-4"></div>
+                    <p class="text-xs text-[#4A2E20] leading-relaxed mb-6 font-medium">
+                        Step into our warm sanctuary. Enjoy live weekend acoustic sessions, artisan desserts, and exclusive loyalty rewards with every visit.
+                    </p>
+
+                    <div class="space-y-3 mb-6">
+                        {% for offer in offers %}
+                        <div class="bg-white p-4 rounded-xl border border-[#D4B483] shadow-2xs">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-[#A8551E]">
+                                {% if offer.is_live_offer %}♛ Live Offer{% else %}♛ Upcoming Event{% endif %}
+                            </span>
+                            <h4 class="font-anton text-base uppercase text-[#1F0F08] mt-0.5">{{ offer.title }}</h4>
+                            <p class="text-[11px] text-[#6E4732] mt-0.5">{{ offer.description }}</p>
+                        </div>
+                        {% empty %}
+                        <div class="bg-white p-4 rounded-xl border border-[#D4B483] shadow-2xs">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-[#A8551E]">♛ Royal Loyalty Perk</span>
+                            <h4 class="font-anton text-base uppercase text-[#1F0F08] mt-0.5">5 Stars = 1 Complimentary Brew</h4>
+                            <p class="text-[11px] text-[#6E4732] mt-0.5">Order through our 3D studio or Royal Cart and collect stars automatically.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <a href="/book-table/" class="inline-block bg-[#3D1E10] hover:bg-[#1F0F08] text-white border border-[#C59B27] text-[10px] uppercase tracking-[0.18em] font-semibold px-6 py-2.5 rounded-full transition">
+                        Reserve Your Table
+                    </a>
+                </div>
+
+                <!-- Right 3-Photo Editorial Collage -->
+                <div class="lg:col-span-7 grid grid-cols-3 gap-3.5">
+                    <div class="rounded-2xl overflow-hidden h-64 shadow-md border-2 border-white">
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=500&q=85" alt="Cafe Exterior" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-64 shadow-md border-2 border-white mt-4">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=85" alt="Latte Pour" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden h-64 shadow-md border-2 border-white">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=85" alt="Cozy Interior" class="w-full h-full object-cover hover:scale-110 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Ratings & Reviews Section -->
+    <section id="reviews" class="max-w-5xl mx-auto px-6 py-20 reveal-section">
+        <div class="text-center max-w-lg mx-auto mb-10">
+            <span class="text-[#C59B27] text-sm tracking-[0.3em]">★ ★ ★ ★ ★</span>
+            <h2 class="font-anton text-4xl uppercase text-[#1F0F08] mt-1">Royal Guest Reviews</h2>
+            <p class="text-xs text-[#6E4732] mt-1">Rate your brew, bakery snacks, and café experience.</p>
+        </div>
+
+        <!-- Review Submission Form -->
+        <div class="royal-card rounded-3xl p-6 mb-10 max-w-2xl mx-auto">
+            <form method="POST" class="space-y-3">
+                {% csrf_token %}
+                <input type="hidden" name="order_source" value="review">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <label class="text-xs font-bold uppercase tracking-wider text-[#3E1D0C]">Rate Your Experience:</label>
+                    <select name="rating" class="bg-[#FAF6F0] border border-[#C59B27] px-4 py-2 rounded-full text-xs font-bold text-[#5C2E16]">
+                        <option value="5">★★★★★ (5/5 — Royal Perfection)</option>
+                        <option value="4">★★★★☆ (4/5 — Great)</option>
+                        <option value="3">★★★☆☆ (3/5 — Good)</option>
+                        <option value="2">★★☆☆☆ (2/5 — Fair)</option>
+                        <option value="1">★☆☆☆☆ (1/5 — Needs Improvement)</option>
+                    </select>
+                </div>
+                <textarea name="comment" rows="2" required placeholder="Share your feedback about our coffee, snacks, or service..." class="w-full bg-[#FAF6F0] border border-[#D4B483] rounded-2xl p-3 text-xs focus:outline-none focus:border-[#5C2E16]"></textarea>
+                <button type="submit" class="bg-[#5C2E16] text-[#FEF08A] border border-[#FDE68A] text-[10px] font-bold uppercase tracking-widest px-6 py-2.5 rounded-full cursor-pointer">
+                    Submit Royal Review ★
+                </button>
+            </form>
+        </div>
+
+        <!-- Displayed Reviews Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for rev in reviews %}
+            <div class="royal-card rounded-2xl p-5">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-xs text-[#1F0F08]">{{ rev.customer_name }}</span>
+                    <span class="text-xs font-bold text-[#C59B27]">{{ rev.rating }} / 5 ★</span>
+                </div>
+                <p class="text-xs text-[#5C3A28] leading-relaxed italic">"{{ rev.comment }}"</p>
+                <span class="block text-[10px] text-[#8C5A3C] mt-2">{{ rev.created_at|date:"d M Y" }}</span>
+            </div>
+            {% empty %}
+            <p class="col-span-3 text-center text-xs text-[#6E4732]">Be the first guest to leave a 5-Star review for Café Royale!</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Royal Footer -->
+    <footer class="bg-[#231108] text-[#F5E6D3] pt-14 pb-8 border-t-2 border-[#C59B27]">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-[#C59B27]/30">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="text-[#E8C55B] text-xl">♛</span>
+                        <span class="font-anton text-2xl tracking-wider text-white">CAFÉ ROYALE</span>
+                    </div>
+                    <p class="text-xs text-[#DEC6A4] leading-relaxed">
+                        Artisanal specialty roastery & French patisserie in Dhaka. Craft your cup in 3D or order snacks directly with Royal Cart.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-anton text-base uppercase tracking-wider text-[#E8C55B] mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-[#DEC6A4]">
+                        <li><a href="#craft-3d" class="hover:text-white transition">3D Coffee Customizer</a></li>
+                        <li><a href="/book-table/" class="hover:text-white transition">Reserve a Table ♛</a></li>
+                        <li><a href="/orders/" class="hover:text-white transition">My Stars & Live Brew Status ★</a></li>
+                        <li><a href="#reviews" class="hover:text-white transition">Guest Reviews & Ratings</a></li>
+                        {% if user.is_staff %}
+                            <li><a href="/barista/" class="text-[#E8C55B] hover:text-white transition">Barista Live Console (Staff)</a></li>
+                            <li><a href="/admin/" class="hover:text-white transition">Staff Admin Portal</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-anton text-base uppercase tracking-wider text-[#E8C55B] mb-3">Visit Flagship Lounge</h4>
+                    <p class="text-xs text-[#DEC6A4] leading-relaxed">
+                        House 14, Road 11, Banani, Dhaka<br>
+                        Open Daily: 7:00 AM – 10:00 PM<br>
+                        bKash / Nagad Merchant: 01700-000000
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-[#B89F8D] gap-2">
+                <span>© 2026 Café Royale Dhaka. All Rights Reserved.</span>
+                <span>Crafted with Django & Three.js</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Out Royal Cart Drawer -->
+    <div id="cartOverlay" onclick="toggleCartDrawer()" class="fixed inset-0 z-50 hidden bg-[#1F0F08]/75 backdrop-blur-xs transition-opacity">
+        <div onclick="event.stopPropagation()" class="fixed right-0 top-0 h-full w-full max-w-md bg-[#FAF6F0] border-l-2 border-[#C59B27] shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between border-b border-[#DEC6A4] pb-4 mb-4">
+                    <div>
+                        <span class="text-[9px] font-bold uppercase tracking-[0.22em] text-[#8C4A22]">♛ Café Royale Basket</span>
+                        <h3 class="font-anton text-2xl uppercase text-[#1F0F08]">Your Royal Order Cart</h3>
+                    </div>
+                    <button type="button" onclick="toggleCartDrawer()" class="w-9 h-9 rounded-full bg-[#5C2E16] text-[#FEF08A] font-bold text-sm flex items-center justify-center cursor-pointer">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="bg-[#EFE2D0] border border-[#C59B27] rounded-xl p-3 mb-4 text-[11px] text-[#3E1D0C]">
+                    <strong>♛ Active Offer:</strong> Order snacks alone or pair with coffee—earn <strong>+1 Royal Star ★</strong> on every checkout!
+                </div>
+
+                <div id="cartItemsList" class="space-y-3 max-h-[34vh] overflow-y-auto pr-1">
+                    <p class="text-xs text-center text-[#6E4732] py-8">Your cart is empty. Click <strong>"+ Add to Order"</strong> on any snack or coffee!</p>
+                </div>
+            </div>
+
+            <form method="POST" id="cartCheckoutForm" class="border-t-2 border-dashed border-[#D4B483] pt-4 mt-4 space-y-3">
+                {% csrf_token %}
+                <input type="hidden" name="order_source" value="cart">
+                <input type="hidden" name="cart_items_summary" id="cartItemsSummaryInput">
+                <input type="hidden" name="cart_total_amount" id="cartTotalAmountInput">
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20] mb-1">Select Table / Takeaway</label>
+                    <select name="cart_table" required class="w-full bg-white border border-[#D4B483] px-3 py-2 rounded-xl text-xs font-bold text-[#1F0F08]">
+                        {% for t in tables %}
+                            <option value="{{ t.id }}">Table {{ t.table_number }} — {{ t.seats }} Seats</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Cart Payment Method (Cash / bKash / Nagad) -->
+                <div class="bg-white border border-[#D4B483] rounded-xl p-2.5 space-y-2">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-[#4A2E20]">Payment Method</label>
+                    <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+                        <label class="flex items-center justify-center gap-1 bg-[#FAF6F0] border border-[#D4B483] rounded-lg py-1.5 cursor-pointer">
+                            <input type="radio" name="payment_method" value="Cash" checked onchange="toggleTrxBox(this)"> 💵 Cash
+                        </label>
+                        <label class="flex items-center justify-center gap-1 bg-pink-50 border border-pink-300 text-pink-800 rounded-lg py-1.5 cursor-pointer">
+                            <input type="radio" name="payment_method" value="bKash" onchange="toggleTrxBox(this)"> 📱 bKash
+                        </label>
+                        <label class="flex items-center justify-center gap-1 bg-orange-50 border border-orange-300 text-orange-800 rounded-lg py-1.5 cursor-pointer">
+                            <input type="radio" name="payment_method" value="Nagad" onchange="toggleTrxBox(this)"> 📲 Nagad
+                        </label>
+                    </div>
+                    <div class="trx-box hidden">
+                        <p class="text-[10px] text-[#5C2E16] font-semibold mb-1">Merchant No: <strong>01700-000000</strong></p>
+                        <input type="text" name="transaction_id" placeholder="Enter TrxID (e.g. 9G7H2K1L)" class="w-full bg-[#FAF6F0] border border-[#C59B27] px-2.5 py-1.5 rounded-lg text-xs">
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center bg-[#5C2E16] text-[#FEF08A] px-4 py-3 rounded-2xl">
+                    <span class="text-xs font-bold uppercase tracking-wider">Cart Total</span>
+                    <span id="cartDrawerTotal" class="font-anton text-2xl">৳ 0</span>
+                </div>
+
+                <button type="submit" id="cartSubmitBtn" disabled class="w-full bg-[#8C4A22] disabled:opacity-40 hover:bg-[#3E1D0C] text-[#FEF9C3] border border-[#FDE68A] text-[10px] uppercase tracking-[0.2em] font-bold py-3.5 rounded-full transition cursor-pointer">
+                    Place Order Directly ♛
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification when Item Added -->
+    <div id="cartToast" class="fixed bottom-6 right-6 z-50 hidden bg-[#3E1D0C] text-[#FEF08A] border-2 border-[#C59B27] px-5 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-3">
+        <span id="cartToastText">Added to Cart!</span>
+        <button type="button" onclick="toggleCartDrawer()" class="bg-[#FDE68A] text-[#3E1D0C] px-3 py-1 rounded-full text-[10px] uppercase font-extrabold cursor-pointer">
+            View Cart
+        </button>
+    </div>
+
+    <!-- Menu Card Image Modal -->
+    <div id="menuPosterModal" onclick="closeMenuPoster()" class="fixed inset-0 z-50 hidden bg-[#1F0F08]/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-xl w-full bg-[#FAF6F0] rounded-3xl p-3 border-2 border-[#C59B27] shadow-2xl">
+            <button type="button" onclick="closeMenuPoster()" class="absolute -top-3.5 -right-3.5 w-9 h-9 rounded-full bg-[#5C2E16] text-[#FEF08A] border border-[#C59B27] font-bold text-sm flex items-center justify-center shadow-lg hover:bg-black cursor-pointer">
+                ✕
+            </button>
+            <div class="max-h-[82vh] overflow-y-auto rounded-2xl bg-white">
+                {% if menu_poster_url %}
+                    <img src="{{ menu_poster_url }}" alt="Café Royale Artisan Bakery Menu Card" class="w-full h-auto rounded-xl">
+                {% else %}
+                    <img src="/media/moura_menu.jpeg" alt="Café Royale Artisan Bakery Menu Card" class="w-full h-auto rounded-xl">
+                {% endif %}
+            </div>
+            <div class="pt-3 pb-1 px-2 flex justify-between items-center">
+                <span class="text-[11px] font-bold text-[#3D1E10]">♛ Café Royale Artisan Bakery Selection</span>
+                <a href="#menu" onclick="closeMenuPoster()" class="bg-[#5C2E16] text-[#FEF08A] text-[10px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                    Order Items Below →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Royal Digital Receipt Modal -->
+    {% if receipt_data %}
+    <div id="receiptModal" onclick="closeReceiptModal()" class="fixed inset-0 z-50 bg-[#1F0F08]/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" id="printableReceipt" class="relative max-w-md w-full bg-[#FAF6F0] rounded-3xl p-6 border-2 border-[#C59B27] shadow-2xl text-[#1F0F08]">
+            <button type="button" onclick="closeReceiptModal()" class="no-print absolute -top-3.5 -right-3.5 w-9 h-9 rounded-full bg-[#5C2E16] text-[#FEF08A] border border-[#C59B27] font-bold text-sm flex items-center justify-center shadow-lg cursor-pointer">
+                ✕
+            </button>
+
+            <div class="text-center border-b-2 border-dashed border-[#D4B483] pb-4 mb-4">
+                <div class="text-2xl text-[#C59B27]">♛</div>
+                <h3 class="font-anton text-2xl tracking-wider uppercase text-[#1F0F08]">CAFÉ ROYALE DHAKA</h3>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-[#8C5A3C] font-bold">Official Royal Order Receipt</p>
+                <p class="text-[11px] text-[#6E4732] mt-1">Invoice: <strong>{{ receipt_data.order_id }}</strong> • {{ receipt_data.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
+
+            <div class="space-y-1.5 text-xs border-b border-[#DEC6A4] pb-3 mb-3">
+                <div class="flex justify-between"><span class="text-[#6E4732]">Guest:</span><strong>{{ receipt_data.customer_name }}</strong></div>
+                <div class="flex justify-between"><span class="text-[#6E4732]">Table:</span><strong>{{ receipt_data.table }}</strong></div>
+                <div class="flex justify-between"><span class="text-[#6E4732]">Payment:</span><strong>{{ receipt_data.payment_method }}{% if receipt_data.transaction_id %} ({{ receipt_data.transaction_id }}){% endif %}</strong></div>
+            </div>
+
+            <div class="space-y-2 text-xs border-b-2 border-dashed border-[#D4B483] pb-4 mb-4">
+                <div class="flex justify-between">
+                    <span>☕ {{ receipt_data.coffee }}</span>
+                    <span class="font-bold">৳ {{ receipt_data.base_price }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>🥛 Milk: {{ receipt_data.milk }}</span>
+                    <span class="font-bold">৳ {{ receipt_data.milk_price }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>✨ Flavor: {{ receipt_data.flavor }}</span>
+                    <span class="font-bold">৳ {{ receipt_data.flavor_price }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>🥐 Items: {{ receipt_data.snacks }}</span>
+                    <span class="font-bold">৳ {{ receipt_data.snacks_price }}</span>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center bg-[#5C2E16] text-[#FEF08A] px-4 py-3 rounded-2xl mb-4">
+                <span class="text-xs font-bold uppercase tracking-wider">Total Payable (BDT)</span>
+                <span class="font-anton text-2xl tracking-wide">৳ {{ receipt_data.total_price }}</span>
+            </div>
+
+            <div class="no-print flex gap-3">
+                <button type="button" onclick="window.print()" class="flex-1 bg-[#8C4A22] text-[#FEF9C3] text-[10px] font-bold uppercase tracking-widest py-3 rounded-full transition cursor-pointer">
+                    🖨️ Print / Save PDF
+                </button>
+                <button type="button" onclick="closeReceiptModal()" class="bg-white border border-[#5C2E16] text-[#5C2E16] text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-full transition cursor-pointer">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Three.js 3D Coffee Cup, Royal Cart, Payment & Menu Script -->
+    <script>
+        let royalCart = [];
+
+        function toggleTrxBox(radioEl) {
+            const form = radioEl.closest('form');
+            const box = form ? form.querySelector('.trx-box') : null;
+            if (!box) return;
+            if (radioEl.value === 'bKash' || radioEl.value === 'Nagad') {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function openMenuPoster() {
+            document.getElementById('menuPosterModal').classList.remove('hidden');
+        }
+        function closeMenuPoster() {
+            document.getElementById('menuPosterModal').classList.add('hidden');
+        }
+        function openReceiptModal() {
+            const m = document.getElementById('receiptModal');
+            if (m) m.classList.remove('hidden');
+        }
+        function closeReceiptModal() {
+            const m = document.getElementById('receiptModal');
+            if (m) m.classList.add('hidden');
+        }
+
+        function toggleCartDrawer() {
+            const overlay = document.getElementById('cartOverlay');
+            if (overlay) overlay.classList.toggle('hidden');
+            renderCart();
+        }
+
+        function showCartToast(msg) {
+            const toast = document.getElementById('cartToast');
+            const text = document.getElementById('cartToastText');
+            if (!toast || !text) return;
+            text.innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function selectBakeryItem(itemLabel) {
+            let price = 450;
+            const match = itemLabel.match(/৳\s*([\d,]+)/);
+            if (match) {
+                price = parseInt(match[1].replace(/,/g, ''), 10);
+            }
+            const cleanName = itemLabel.replace(/\s*\(\+৳[\d,]+\)/, '').trim();
+
+            const existing = royalCart.find(i => i.name === cleanName);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                royalCart.push({ name: cleanName, price: price, qty: 1 });
+            }
+
+            renderCart();
+            showCartToast(`✓ ${cleanName} added to your cart!`);
+        }
+
+        function addCustomCoffeeToCart() {
+            const coffee = document.getElementById('coffeeSelect').value;
+            const milk = document.getElementById('milkSelect').value;
+            const flavor = document.getElementById('flavorSelect').value;
+
+            const coffeePrices = { 'Espresso': 220, 'Latte': 320, 'Cappuccino': 300, 'Americano': 250 };
+            const milkPrices = { 'Regular': 0, 'Oat': 60, 'Almond': 70, 'None': 0 };
+            const flavorPrices = { 'None': 0, 'Caramel': 40, 'Vanilla': 40, 'Hazelnut': 50 };
+
+            const unitPrice = (coffeePrices[coffee] || 220) + (milkPrices[milk] || 0) + (flavorPrices[flavor] || 0);
+            const title = `Custom ${coffee} (${milk}, ${flavor})`;
+
+            const existing = royalCart.find(i => i.name === title);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                royalCart.push({ name: title, price: unitPrice, qty: 1 });
+            }
+            renderCart();
+            toggleCartDrawer();
+        }
+
+        function changeCartQty(index, delta) {
+            if (!royalCart[index]) return;
+            royalCart[index].qty += delta;
+            if (royalCart[index].qty <= 0) {
+                royalCart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cartItemsList');
+            const badgeEl = document.getElementById('cartCountBadge');
+            const totalEl = document.getElementById('cartDrawerTotal');
+            const submitBtn = document.getElementById('cartSubmitBtn');
+            const summaryInput = document.getElementById('cartItemsSummaryInput');
+            const totalInput = document.getElementById('cartTotalAmountInput');
+
+            let totalQty = 0;
+            let totalBill = 0;
+            royalCart.forEach(item => {
+                totalQty += item.qty;
+                totalBill += item.price * item.qty;
+            });
+
+            if (badgeEl) badgeEl.innerText = totalQty;
+            if (totalEl) totalEl.innerText = `৳ ${totalBill.toLocaleString()}`;
+            if (totalInput) totalInput.value = totalBill;
+
+            if (!listEl) return;
+
+            if (royalCart.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-center text-[#6E4732] py-8">Your cart is empty. Click <strong>"+ Add to Order"</strong> on any snack or coffee!</p>`;
+                if (submitBtn) submitBtn.disabled = true;
+                if (summaryInput) summaryInput.value = "";
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = false;
+            summaryInput.value = royalCart.map(i => `${i.name} x${i.qty}`).join(', ');
+
+            listEl.innerHTML = royalCart.map((item, idx) => `
+                <div class="bg-white border border-[#DEC6A4] rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+                    <div>
+                        <h4 class="font-bold text-xs text-[#1F0F08]">${item.name}</h4>
+                        <p class="text-[11px] text-[#8C4A22] font-semibold">৳ ${item.price} each</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-[#EFE2D0] hover:bg-[#5C2E16] text-[#1F0F08] hover:text-white font-bold text-xs cursor-pointer">−</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-[#EFE2D0] hover:bg-[#5C2E16] text-[#1F0F08] hover:text-white font-bold text-xs cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateLiveBill() {
+            const coffeePrices = { 'Espresso': 220, 'Latte': 320, 'Cappuccino': 300, 'Americano': 250 };
+            const milkPrices = { 'Regular': 0, 'Oat': 60, 'Almond': 70, 'None': 0 };
+            const flavorPrices = { 'None': 0, 'Caramel': 40, 'Vanilla': 40, 'Hazelnut': 50 };
+
+            const coffee = document.getElementById('coffeeSelect')?.value || 'Espresso';
+            const milk = document.getElementById('milkSelect')?.value || 'Regular';
+            const flavor = document.getElementById('flavorSelect')?.value || 'None';
+            const snacks = document.getElementById('snacksSelect')?.value || 'No Snacks';
+
+            const cPrice = coffeePrices[coffee] || 220;
+            const mPrice = milkPrices[milk] || 0;
+            const fPrice = flavorPrices[flavor] || 0;
+
+            let sPrice = 0;
+            const match = snacks.match(/৳\s*([\d,]+)/);
+            if (match) {
+                sPrice = parseInt(match[1].replace(/,/g, ''), 10);
+            }
+
+            const total = cPrice + mPrice + fPrice + sPrice;
+            const totalEl = document.getElementById('liveTotalBill');
+            const breakEl = document.getElementById('billBreakdown');
+
+            if (totalEl) totalEl.innerText = `৳ ${total.toLocaleString()}`;
+            if (breakEl) breakEl.innerText = `${coffee} ৳${cPrice} • Milk +৳${mPrice} • Syrup +৳${fPrice} • Snacks +৳${sPrice}`;
+        }
+
+        window.addEventListener('DOMContentLoaded', updateLiveBill);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+
+        const container = document.getElementById('coffee-3d-canvas');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.set(0, 2.2, 5.0);
+        camera.lookAt(0, 0.35, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const dirLight = new THREE.DirectionalLight(0xfff2db, 1.1);
+        dirLight.position.set(5, 8, 5);
+        scene.add(dirLight);
+
+        const goldLight = new THREE.PointLight(0xc59b27, 0.85);
+        goldLight.position.set(-4, 3, -3);
+        scene.add(goldLight);
+
+        const cupGroup = new THREE.Group();
+        scene.add(cupGroup);
+
+        const cupMat = new THREE.MeshStandardMaterial({ color: 0x3d1e10, roughness: 0.25, metalness: 0.15, side: THREE.DoubleSide });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.2, metalness: 0.85 });
+
+        const cupMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 0.8, 1.8, 48, 1, true), cupMat);
+        cupMesh.position.y = 0.5;
+        cupGroup.add(cupMesh);
+
+        const baseMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.12, 48), cupMat);
+        baseMesh.position.y = -0.36;
+        cupGroup.add(baseMesh);
+
+        const rimMesh = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.032, 16, 64), goldMat);
+        rimMesh.rotation.x = Math.PI / 2;
+        rimMesh.position.y = 1.4;
+        cupGroup.add(rimMesh);
+
+        const handleMesh = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.06, 16, 48, Math.PI), goldMat);
+        handleMesh.rotation.z = -Math.PI / 2;
+        handleMesh.position.set(1.02, 0.52, 0);
+        cupGroup.add(handleMesh);
+
+        const saucerMat = new THREE.MeshStandardMaterial({ color: 0xfaf6f0, roughness: 0.3, metalness: 0.1 });
+        const saucerMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.3, 0.12, 48), saucerMat);
+        saucerMesh.position.y = -0.46;
+        cupGroup.add(saucerMesh);
+
+        const liquidMat = new THREE.MeshStandardMaterial({ color: 0x2b1206, roughness: 0.15, metalness: 0.1 });
+        const liquidMesh = new THREE.Mesh(new THREE.CircleGeometry(1.08, 48), liquidMat);
+        liquidMesh.rotation.x = -Math.PI / 2;
+        liquidMesh.position.y = 1.26;
+        cupGroup.add(liquidMesh);
+
+        function updateCupVisuals() {
+            const coffee = document.getElementById('coffeeSelect').value;
+            const milk = document.getElementById('milkSelect').value;
+            document.getElementById('cupLabel').innerText = `${coffee} • ${milk}`;
+
+            let colorHex = 0x2b1206;
+            if (milk === 'None' || coffee === 'Americano') {
+                colorHex = 0x1a0902;
+            } else if (coffee === 'Latte') {
+                colorHex = 0xb87a44;
+            } else if (coffee === 'Cappuccino') {
+                colorHex = 0xc9966b;
+            } else {
+                colorHex = 0x4a2511;
+            }
+            liquidMat.color.setHex(colorHex);
+        }
+
+        let isDragging = false;
+        let prevX = 0;
+        container.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            cupGroup.rotation.y += (e.clientX - prevX) * 0.012;
+            prevX = e.clientX;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (!isDragging) {
+                cupGroup.rotation.y += 0.008;
+            }
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            if (!container) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+    </script>
+<li><a href="/staff-login/" class="text-[#E8C55B] hover:text-white transition">Desk Manager Login ♛</a></li>
+</body>
+</html>

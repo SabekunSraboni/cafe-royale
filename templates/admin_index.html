@@ -1,0 +1,31 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
+    <div style="background:#FFFFFF; border:1px solid #DEC6A4; border-left:5px solid #3D1E10; border-radius:12px; padding:16px;">
+        <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:#8C5A3C;">Total Orders</div>
+        <div style="font-size:28px; font-weight:800; color:#1F0F08; margin-top:4px;">{{ total_orders_count|default:"0" }}</div>
+        <a href="/admin/cafe/coffeeorder/" style="font-size:11px; font-weight:700; color:#A8551E; text-decoration:none;">Manage Orders →</a>
+    </div>
+
+    <div style="background:#FFFFFF; border:1px solid #DEC6A4; border-left:5px solid #D97706; border-radius:12px; padding:16px;">
+        <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:#8C5A3C;">Currently Brewing</div>
+        <div style="font-size:28px; font-weight:800; color:#B45309; margin-top:4px;">{{ brewing_orders_count|default:"0" }}</div>
+        <a href="/admin/cafe/coffeeorder/?status__exact=Brewing" style="font-size:11px; font-weight:700; color:#A8551E; text-decoration:none;">View Active Queue →</a>
+    </div>
+
+    <div style="background:#FFFFFF; border:1px solid #DEC6A4; border-left:5px solid #059669; border-radius:12px; padding:16px;">
+        <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:#8C5A3C;">Available Tables</div>
+        <div style="font-size:28px; font-weight:800; color:#065F46; margin-top:4px;">{{ available_tables_count|default:"0" }} / {{ total_tables_count|default:"0" }}</div>
+        <a href="/admin/cafe/cafetable/" style="font-size:11px; font-weight:700; color:#A8551E; text-decoration:none;">Manage Tables →</a>
+    </div>
+
+    <div style="background:#FFFFFF; border:1px solid #DEC6A4; border-left:5px solid #C59B27; border-radius:12px; padding:16px;">
+        <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:#8C5A3C;">Bakery & Menu Items</div>
+        <div style="font-size:28px; font-weight:800; color:#1F0F08; margin-top:4px;">{{ menu_items_count|default:"0" }}</div>
+        <a href="/admin/cafe/menuitem/add/" style="font-size:11px; font-weight:700; color:#A8551E; text-decoration:none;">+ Add New Item →</a>
+    </div>
+</div>
+
+{{ block.super }}
+{% endblock %}
